@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Silinge Designs — Printing, Clothing &amp; Brand Design</title>
+<title>Silinge Designs — Print, Services &amp; Design</title>
 <style>
 *,::after,::before{margin:0;padding:0;box-sizing:border-box}
 :root{--ink:#05070A;--bone:#E8E6DE;--slate:#8C95A6;--accent:#C9A227;--display:Georgia,'Times New Roman',serif;--label:Arial,Helvetica,sans-serif}
@@ -36,6 +36,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .hero-cta:hover{border-color:var(--accent);color:var(--accent)}
 .bottombar{display:flex;align-items:center;justify-content:space-between;padding:28px 44px;font-size:11px;letter-spacing:1.5px;color:var(--slate)}
 .bottombar a{color:var(--slate)}
+.bottombar-links{display:flex;gap:28px}
 
 /* menu */
 .burger{position:fixed;top:34px;left:44px;z-index:200;width:30px;height:22px;display:flex;flex-direction:column;justify-content:space-between;background:none;border:none;cursor:pointer;padding:0}
@@ -83,8 +84,8 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .float-grid{display:grid;gap:8px 60px;grid-template-columns:repeat(3,1fr);max-width:720px;margin:0 auto;width:100%}
 .fcard{padding:18px 4px;cursor:pointer}
 .fcard-in{display:inline-block;animation:drift1 9s ease-in-out infinite}
-.fcard:nth-child(2) .fcard-in{animation:drift2 11s ease-in-out infinite -2s}
-.fcard:nth-child(3) .fcard-in{animation:drift1 10s ease-in-out infinite -4s}
+.fcard:nth-child(3n+2) .fcard-in{animation:drift2 11s ease-in-out infinite -2s}
+.fcard:nth-child(3n+3) .fcard-in{animation:drift1 10s ease-in-out infinite -4s}
 .fcard-i{display:block;font-size:10px;letter-spacing:3px;color:var(--accent);margin-bottom:8px}
 .fcard-t{font-family:var(--display);font-size:clamp(19px,2.6vw,24px);line-height:1.25;transition:.3s}
 .fcard:hover .fcard-t{color:var(--accent);letter-spacing:.8px}
@@ -102,6 +103,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .float-grid{grid-template-columns:1fr;max-width:320px}
 .triad{flex-direction:column;gap:8px}
 .bottombar{padding:22px;flex-direction:column;gap:10px;text-align:center}
+.bottombar-links{gap:16px;flex-wrap:wrap;justify-content:center}
 .burger{left:22px;top:26px}}
 </style>
 </head>
@@ -123,19 +125,19 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="hero-scrim"></div>
   <div class="topbar">
     <div class="topbar-side"></div>
-    <div class="brand">SILINGE DESIGNS <span class="sub">Printing · Apparel · Branding</span></div>
+    <div class="brand">SILINGE DESIGNS <span class="sub">Print · Services · Design</span></div>
     <div class="topbar-side right"><a onclick="openPage('contact')">CONTACT</a><a onclick="openPage('services')">SERVICES</a><a onclick="openPage('about')">ABOUT</a></div>
   </div>
   <div class="hero-center">
     <div class="thesis">Silinge Designs.</div>
     <div class="rule"></div>
-    <div class="attrib">Print. Wear. Be remembered.</div>
-    <div class="triad"><span>Printing Solutions</span><span>Clothing Design</span><span>Brand Design</span></div>
+    <div class="attrib">Print. Design. Done.</div>
+    <div class="triad"><span>Print &amp; Copy</span><span>Everyday Services</span><span>Design</span></div>
     <button class="hero-cta" onclick="openPage('services')">See what we do</button>
   </div>
   <div class="bottombar">
     <span>© Silinge Designs</span>
-    <a onclick="openPage('contact')">Request a quote</a>
+    <div class="bottombar-links"><a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">An LM company product</a><a onclick="openPage('privacy')">Privacy</a><a onclick="openPage('contact')">Book a design</a></div>
   </div>
 </div>
 
@@ -144,12 +146,8 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner" style="max-width:820px">
-    <div><div class="title">Services</div><div class="sub">Three ways we bring your ideas to life — tap one to find out more</div></div>
-    <div class="float-grid">
-      <div class="fcard" onclick="openService('printing')"><span class="fcard-in"><span class="fcard-i">01</span><span class="fcard-t">Printing Solutions</span></span></div>
-      <div class="fcard" onclick="openService('clothing')"><span class="fcard-in"><span class="fcard-i">02</span><span class="fcard-t">Clothing Design</span></span></div>
-      <div class="fcard" onclick="openService('brands')"><span class="fcard-in"><span class="fcard-i">03</span><span class="fcard-t">Brand Design</span></span></div>
-    </div>
+    <div><div class="title">Services</div><div class="sub">Everyday services and design — tap one to find out more</div></div>
+    <div class="float-grid" id="svc-grid"></div>
   </div></div>
 </div>
 
@@ -159,7 +157,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-top"><button class="back" onclick="openPage('services')">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner">
     <div><div class="title" id="svc-title"></div><div class="sub" id="svc-tag"></div><div class="body" id="svc-body" style="margin-top:18px"></div></div>
-    <button class="btn" id="svc-btn" onclick="requestQuote()">Request a quote</button>
+    <button class="btn" id="svc-btn" onclick="bookDesign()">Book a design</button>
   </div></div>
 </div>
 
@@ -168,7 +166,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner" style="max-width:980px">
-    <div><div class="title">Gallery</div><div class="sub">A look at our printing, clothing and brand work</div></div>
+    <div><div class="title">Gallery</div><div class="sub">A look at our design work</div></div>
     <div class="section">
       <div class="label">Recent work</div>
       <div class="grid">
@@ -189,10 +187,10 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner">
-    <div><div class="title">About Silinge Designs</div><div class="sub">Print. Wear. Be remembered.</div></div>
+    <div><div class="title">About Silinge Designs</div><div class="sub">Print. Design. Done.</div></div>
     <div class="section">
-      <div class="body">Silinge Designs is a design and printing business. We help people and businesses get noticed through printed materials, custom clothing and complete brands.</div>
-      <div class="body">Whether you need a hundred flyers, a run of branded shirts or a logo that finally looks like your business, we work with you from the first idea to the finished product.</div>
+      <div class="body">Silinge Designs is a print and design business. We handle the everyday things people need sorted — emails, printouts, copies, faxes, tax numbers and applications — and we design clothing, brands and print.</div>
+      <div class="body">Whether you need a document printed today or a logo that finally looks like your business, we’ll help you from the first idea to the finished product.</div>
     </div>
   </div></div>
 </div>
@@ -202,7 +200,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner">
-    <div><div class="title">Contact Us</div><div class="sub">Tell us what you need and we’ll send you a quote</div></div>
+    <div><div class="title">Contact Us</div><div class="sub">Tell us what you need and we’ll get back to you</div></div>
     <div class="section">
       <div class="label">Get in touch</div>
       <div class="row">
@@ -214,7 +212,40 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
         <a id="c-email" href="#"></a>
       </div>
     </div>
-    <button class="btn" onclick="requestQuote()">Request a quote</button>
+    <button class="btn" onclick="bookDesign()">Book a design</button>
+    <div class="section">
+      <div class="label">Contact Developer</div>
+      <div class="body">This site is an LM company product. For anything about the website itself, get in touch with LM.</div>
+      <div class="row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        <a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">lmofficial.vercel.app</a>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<!-- PRIVACY -->
+<div class="page" id="p-privacy">
+  <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
+  <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
+  <div class="page-scroll"><div class="inner">
+    <div><div class="title">Privacy Policy</div><div class="sub">Last updated 2026</div></div>
+    <div class="section">
+      <div class="label">What we collect</div>
+      <div class="body">This website doesn’t collect, store or sell your personal information. If you book a design or send us a message, it goes to us by email, and we use it only to reply to you.</div>
+    </div>
+    <div class="section">
+      <div class="label">Your documents and details</div>
+      <div class="body">Documents and personal details you share with us for a service, such as an application or a tax number, are used only to complete that service for you.</div>
+    </div>
+    <div class="section">
+      <div class="label">Cookies &amp; tracking</div>
+      <div class="body">This site does not use cookies, analytics or visitor tracking.</div>
+    </div>
+    <div class="section">
+      <div class="label">Your rights</div>
+      <div class="body">You can ask us at any time to show you, correct or delete the personal information we hold about you. Just get in touch through the Contact page.</div>
+    </div>
   </div></div>
 </div>
 
@@ -224,12 +255,20 @@ var EMAIL = 'your-email@example.com';
 var PHONE = '+27 00 000 0000';
 
 var SERVICES = {
-  printing: { title: 'Printing Solutions', tag: 'From a single print to bulk orders',
-    body: 'Business cards, flyers, posters, banners, stickers and more — printed cleanly and ready to be seen. Tell us what you need, the size and how many, and we’ll come back with a quote.' },
-  clothing: { title: 'Clothing Design', tag: 'Custom apparel',
-    body: 'Custom clothing for brands, teams, events and everyday wear. We take your idea from sketch to finished print, so what you picture is what people end up wearing.' },
-  brands: { title: 'Brand Design', tag: 'Logos and identity',
-    body: 'A logo, colours and a look that hold together across everything you make — from your first sign to your packaging and social media.' }
+  email: { title: 'Email', tag: 'Send and receive',
+    body: 'Need to send or receive an email? We can send documents and attachments for you, or help you set up an email address.' },
+  printout: { title: 'Printouts', tag: 'Documents, forms and more',
+    body: 'Documents, forms, CVs, photos and anything else you need on paper — printed clearly and ready to hand in.' },
+  copy: { title: 'Copies', tag: 'Quick and affordable',
+    body: 'Photocopies of IDs, certificates, forms and documents, from a single page to a full set.' },
+  fax: { title: 'Fax', tag: 'Send and receive',
+    body: 'Still need to send or receive a fax? We can do it for you.' },
+  tax: { title: 'Tax Number', tag: 'Registration help',
+    body: 'Help with getting or registering a tax number. Come and see us and we’ll guide you through the steps.' },
+  applications: { title: 'Applications', tag: 'Filled in, printed and sent',
+    body: 'Help with filling in, printing and sending applications — for jobs, studies, bursaries and more.' },
+  design: { title: 'Design', tag: 'Clothing, brands and print', book: true,
+    body: 'Custom clothing, logos and complete brands, plus designed print such as flyers, posters and business cards. Book a design and tell us what you have in mind.' }
 };
 
 // ─── menu ───
@@ -256,17 +295,31 @@ function closePages(){
   document.getElementById('burger').style.display = 'flex';
   remember(null);
 }
+(function buildServices(){
+  var grid = document.getElementById('svc-grid'), i = 0;
+  Object.keys(SERVICES).forEach(function(k){
+    i++;
+    var d = document.createElement('div');
+    d.className = 'fcard';
+    d.onclick = function(){ openService(k); };
+    d.innerHTML = '<span class="fcard-in"><span class="fcard-i">' + String(i).padStart(2, '0') + '</span><span class="fcard-t">' + SERVICES[k].title + '</span></span>';
+    grid.appendChild(d);
+  });
+})();
 function openService(key){
   var s = SERVICES[key]; if(!s) return;
   currentService = key;
+  var btn = document.getElementById('svc-btn');
+  btn.textContent = s.book ? 'Book a design' : 'Enquire about this';
   document.getElementById('svc-title').textContent = s.title;
   document.getElementById('svc-tag').textContent = s.tag;
   document.getElementById('svc-body').textContent = s.body;
   showPage('service'); remember('service:' + key);
 }
-function requestQuote(){
-  var what = currentService && document.getElementById('p-service').classList.contains('on') ? SERVICES[currentService].title : 'a quote';
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Quote request: ' + what);
+function bookDesign(){
+  var s = currentService && document.getElementById('p-service').classList.contains('on') ? SERVICES[currentService] : null;
+  var subject = !s || s.book ? 'Design booking' : 'Enquiry: ' + s.title;
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject);
 }
 
 // ─── contact details ───
