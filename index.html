@@ -97,8 +97,12 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .stars{display:flex;gap:6px}
 .stars button{background:none;border:none;font-size:32px;line-height:1;color:rgba(232,230,222,.3);cursor:pointer;padding:0 2px;transition:color .15s}
 .stars button.on{color:var(--accent)}
-.rev{border-bottom:1px solid rgba(232,230,222,.14);padding:20px 0}
-.rev:first-child{padding-top:0}
+.rev-slider{display:grid;overflow:hidden}
+.rev{grid-area:1/1;text-align:center;padding:10px 0;opacity:0;visibility:hidden}
+.rev.show{visibility:visible;animation:revIn 1.4s ease-out forwards}
+.rev.hide{visibility:visible;animation:revOut 1.4s ease-in forwards}
+@keyframes revIn{from{opacity:0;transform:translateX(-110px)}to{opacity:1;transform:none}}
+@keyframes revOut{from{opacity:1;transform:none}to{opacity:0;transform:translateX(110px)}}
 .rev-stars{color:var(--accent);letter-spacing:3px;font-size:16px;margin-bottom:8px}
 .rev-text{font-size:15px;font-weight:300;line-height:1.9}
 .rev-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-top:10px}
@@ -297,17 +301,14 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner">
     <div><div class="title">Reviews</div><div class="sub" id="rev-sub">What our customers say</div></div>
-    <div class="section"><div id="rev-list"></div></div>
+    <div class="section"><div class="rev-slider" id="rev-list"></div></div>
     <div class="section">
       <div class="label">Leave a review</div>
       <div class="f"><label>Your rating</label><div class="stars" id="r-stars"></div></div>
       <div class="f"><label for="r-name">Name (optional)</label><input id="r-name" type="text" autocomplete="name" placeholder="Your name" /></div>
       <div class="f"><label for="r-text">Your review</label><textarea id="r-text" placeholder="Tell us what you thought of Silinge Designs"></textarea></div>
       <div class="msg" id="r-msg" style="display:none;margin-bottom:16px"></div>
-      <div class="btns">
-        <button class="btn" onclick="sendReview('email')">Send review</button>
-        <button class="btn alt" onclick="sendReview('whatsapp')">Send on WhatsApp</button>
-      </div>
+      <div class="btns"><button class="btn" onclick="sendReview()">Send review</button></div>
     </div>
   </div></div>
 </div>
@@ -379,11 +380,8 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
     </div>
 
     <div class="msg" id="b-msg" style="display:none"></div>
-    <div class="btns">
-      <button class="btn" onclick="sendBooking('email')">Send booking</button>
-      <button class="btn alt" onclick="sendBooking('whatsapp')">Send on WhatsApp</button>
-    </div>
-    <div class="body" style="font-size:13px;opacity:.8">Nothing is saved on this website. Your booking opens ready-made in your email or WhatsApp, and an admin will call you to confirm the scope before any work starts.</div>
+    <div class="btns"><button class="btn" onclick="sendBooking()">Send booking</button></div>
+    <div class="body" style="font-size:13px;opacity:.8">Nothing is saved on this website. Your booking opens ready-made in your email app and goes to the admin inbox, and an admin will call you to confirm the scope before any work starts.</div>
   </div></div>
 </div>
 
@@ -431,11 +429,13 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   document.getElementById('p-' + id).classList.add('on');
   document.getElementById('burger').style.display = 'none';
+  if(id === 'reviews') startReviews(); else stopReviews();
 }
 function openPage(id){ showPage(id); remember(id); }
 function closePages(){
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   document.getElementById('burger').style.display = 'flex';
+  stopReviews();
   remember(null);
 }
 (function buildServices(){
@@ -503,22 +503,21 @@ function bookingText(){
   if(v('b-notes')) L.push('', 'Notes: ' + v('b-notes'));
   return L.join('\n');
 }
-function sendBooking(how){
+function sendBooking(){
   var msg = document.getElementById('b-msg');
   function show(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); msg.style.display = 'block'; }
   if(!document.getElementById('b-name').value.trim() || !document.getElementById('b-phone').value.trim() || !document.getElementById('b-type').value){
     return show('Please add your name, your phone number and what you’re planning, so we know who to call.', true);
   }
   var text = bookingText();
-  if(how === 'whatsapp') window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
-  else location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Design booking: ' + document.getElementById('b-type').value + ' (' + document.getElementById('b-name').value.trim() + ')') + '&body=' + encodeURIComponent(text);
-  show('Your booking is ready. Send it from your ' + (how === 'whatsapp' ? 'WhatsApp' : 'email app') + ' and an admin will call you to confirm the scope.', false);
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Design booking: ' + document.getElementById('b-type').value + ' (' + document.getElementById('b-name').value.trim() + ')') + '&body=' + encodeURIComponent(text);
+  show('Your booking is ready. Send it from your email app and an admin will call you to confirm the scope.', false);
 }
 
 // ─── reviews ───
 // Add approved reviews here, newest first, e.g. { name: 'Thandi M.', rating: 5, text: 'Great work and fast.' }
 var REVIEWS = [];
-var rating = 0;
+var rating = 0, revCards = [], revTimer = null, revCur = -1;
 (function buildReviews(){
   var st = document.getElementById('r-stars');
   for(var n = 1; n <= 5; n++){
@@ -537,23 +536,43 @@ var rating = 0;
     var t = document.createElement('div'); t.className = 'rev-text'; t.textContent = r.text;
     d.appendChild(a); d.appendChild(t);
     if(r.name){ var m = document.createElement('div'); m.className = 'rev-name'; m.textContent = r.name; d.appendChild(m); }
-    list.appendChild(d);
+    list.appendChild(d); revCards.push(d);
   });
   document.getElementById('rev-sub').textContent = (sum / REVIEWS.length).toFixed(1) + ' out of 5 · ' + REVIEWS.length + ' review' + (REVIEWS.length > 1 ? 's' : '');
 })();
+// Each review slides in from the left, rests in the centre for 3 seconds, then slides out to the right.
+var REV_HOLD = 3000, REV_MOVE = 1400;
+function startReviews(){
+  stopReviews();
+  if(!revCards.length) return;
+  revCur = -1;
+  (function next(){
+    var prev = revCur >= 0 ? revCards[revCur] : null;
+    revCur = (revCur + 1) % revCards.length;
+    if(prev && prev !== revCards[revCur]){
+      prev.className = 'rev hide';
+      setTimeout(function(){ if(prev.className === 'rev hide') prev.className = 'rev'; }, REV_MOVE);
+    }
+    revCards[revCur].className = 'rev show';
+    if(revCards.length > 1) revTimer = setTimeout(next, REV_MOVE + REV_HOLD);
+  })();
+}
+function stopReviews(){
+  clearTimeout(revTimer); revTimer = null;
+  revCards.forEach(function(c){ c.className = 'rev'; });
+}
 function setRating(n){
   rating = n;
   document.querySelectorAll('#r-stars button').forEach(function(b, i){ b.classList.toggle('on', i < n); });
 }
-function sendReview(how){
+function sendReview(){
   var msg = document.getElementById('r-msg');
   function show(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); msg.style.display = 'block'; }
   var text = document.getElementById('r-text').value.trim(), name = document.getElementById('r-name').value.trim();
   if(!rating || !text) return show('Please choose a star rating and write a few words.', true);
   var body = 'REVIEW\n\nRating: ' + rating + ' out of 5\nName: ' + (name || 'Anonymous') + '\n\n' + text;
-  if(how === 'whatsapp') window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(body), '_blank');
-  else location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Review: ' + rating + ' stars') + '&body=' + encodeURIComponent(body);
-  show('Thank you. Your review is ready to send from your ' + (how === 'whatsapp' ? 'WhatsApp' : 'email app') + '. We’ll add it to this page once we’ve read it.', false);
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Review: ' + rating + ' stars') + '&body=' + encodeURIComponent(body);
+  show('Thank you. Your review is ready to send from your email app. We’ll add it to this page once we’ve read it.', false);
 }
 
 // ─── contact details ───
