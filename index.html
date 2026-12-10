@@ -80,6 +80,20 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .socials{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;letter-spacing:2px;text-transform:uppercase}
 .socials a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(232,230,222,.3);padding-bottom:3px;cursor:pointer}
 .socials a:hover{color:var(--accent);border-color:var(--accent)}
+.f{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.f label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--slate)}
+.f input,.f select,.f textarea{width:100%;background:rgba(232,230,222,.06);border:1px solid rgba(232,230,222,.22);border-radius:3px;padding:12px 14px;font:14px var(--label);color:var(--bone);outline:none;transition:border-color .2s;color-scheme:dark}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--accent)}
+.f select option{background:var(--ink);color:var(--bone)}
+.f textarea{min-height:96px;resize:vertical}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sizes .f{margin-bottom:0}
+.msg{font-size:14px;line-height:1.8;padding:14px 16px;border-radius:4px;border:1px solid rgba(201,162,39,.3);background:rgba(201,162,39,.08)}
+.msg.err{border-color:#c0584a;background:rgba(192,88,74,.12)}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn.alt{background:none;border:1px solid rgba(232,230,222,.4);color:var(--bone)}
+.btn.alt:hover{border-color:var(--accent);color:var(--accent);opacity:1}
 .btn{align-self:flex-start;padding:12px 24px;background:var(--accent);color:var(--ink);border:none;border-radius:3px;font:12px var(--label);letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 .btn:hover{opacity:.88}
 
@@ -102,6 +116,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 
 @media(prefers-reduced-motion:reduce){.fcard-in{animation:none!important}}
 @media(max-width:640px){
+.f2{grid-template-columns:1fr}.sizes{grid-template-columns:repeat(3,1fr)}
 .topbar{padding:24px 22px}.page-top{padding:22px 20px}.page-scroll{padding:6px 18px 60px}
 .float-grid{grid-template-columns:1fr;max-width:320px}
 .triad{flex-direction:column;gap:8px}
@@ -140,7 +155,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   </div>
   <div class="bottombar">
     <span>© Silinge Designs</span>
-    <div class="bottombar-links"><a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">@LM</a><a onclick="openPage('privacy')">Privacy</a><a onclick="openPage('contact')">Book a design</a></div>
+    <div class="bottombar-links"><a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">@LM</a><a onclick="openPage('privacy')">Privacy</a><a onclick="openPage('book')">Book a design</a></div>
   </div>
 </div>
 
@@ -160,7 +175,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   <div class="page-top"><button class="back" onclick="openPage('services')">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
   <div class="page-scroll"><div class="inner">
     <div><div class="title" id="svc-title"></div><div class="sub" id="svc-tag"></div><div class="body" id="svc-body" style="margin-top:18px"></div></div>
-    <button class="btn" id="svc-btn" onclick="bookDesign()">Book a design</button>
+    <button class="btn" id="svc-btn" onclick="serviceAction()">Book a design</button>
   </div></div>
 </div>
 
@@ -261,6 +276,62 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   </div></div>
 </div>
 
+<!-- BOOK A DESIGN -->
+<div class="page" id="p-book">
+  <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
+  <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
+  <div class="page-scroll"><div class="inner">
+    <div><div class="title">Book a Design</div><div class="sub">Answer a few questions and we’ll call you to confirm everything</div></div>
+
+    <div class="section">
+      <div class="label">About you</div>
+      <div class="f2">
+        <div class="f"><label for="b-name">Name</label><input id="b-name" type="text" autocomplete="name" placeholder="Your name" /></div>
+        <div class="f"><label for="b-phone">Phone number</label><input id="b-phone" type="tel" autocomplete="tel" placeholder="So we can call you" /></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="b-email">Email (optional)</label><input id="b-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+        <div class="f"><label for="b-call">Best time to call</label><select id="b-call"></select></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="label">What do you need?</div>
+      <div class="f"><label for="b-type">I’m planning</label><select id="b-type"></select></div>
+      <div class="f2">
+        <div class="f"><label for="b-garment">Item</label><select id="b-garment"></select></div>
+        <div class="f"><label for="b-neck">Neck style</label><select id="b-neck"></select></div>
+      </div>
+      <div class="f2">
+        <div class="f"><label for="b-colour">Item colour</label><select id="b-colour"></select></div>
+        <div class="f"><label for="b-place">Where should the print go?</label><select id="b-place"></select></div>
+      </div>
+      <div class="f"><label for="b-art">Do you have a design?</label><select id="b-art"></select></div>
+    </div>
+
+    <div class="section">
+      <div class="label">How many of each size?</div>
+      <div class="sizes" id="b-sizes"></div>
+    </div>
+
+    <div class="section">
+      <div class="label">The details</div>
+      <div class="f2">
+        <div class="f"><label for="b-date">Needed by</label><input id="b-date" type="date" /></div>
+        <div class="f"><label for="b-deliv">Collection or delivery</label><select id="b-deliv"></select></div>
+      </div>
+      <div class="f"><label for="b-notes">Anything else we should know?</label><textarea id="b-notes" placeholder="Names, wording, logo colours, event details, or anything the lists above left out"></textarea></div>
+    </div>
+
+    <div class="msg" id="b-msg" style="display:none"></div>
+    <div class="btns">
+      <button class="btn" onclick="sendBooking('email')">Send booking</button>
+      <button class="btn alt" onclick="sendBooking('whatsapp')">Send on WhatsApp</button>
+    </div>
+    <div class="body" style="font-size:13px;opacity:.8">Nothing is saved on this website. Your booking opens ready-made in your email or WhatsApp, and an admin will call you to confirm the scope before any work starts.</div>
+  </div></div>
+</div>
+
 <script>
 // ─── EDIT THESE ───
 var EMAIL = 'your-email@example.com';
@@ -268,8 +339,8 @@ var PHONE = '+27 00 000 0000';
 var FACEBOOK  = 'https://facebook.com/yourpage';
 var INSTAGRAM = 'https://instagram.com/yourhandle';
 var WHATSAPP  = '27000000000';            // number with country code, no + or spaces
-var DEV_PHONE = '+27 00 000 0000';        // LM developer contact
-var DEV_EMAIL = 'dev@example.com';
+var DEV_PHONE = '+27 71 911 4724';        // LM developer contact
+var DEV_EMAIL = 'lm.software.agency@gmail.com';
 
 var SERVICES = {
   email: { title: 'Email', tag: 'Send and receive',
@@ -333,10 +404,60 @@ function openService(key){
   document.getElementById('svc-body').textContent = s.body;
   showPage('service'); remember('service:' + key);
 }
-function bookDesign(){
-  var s = currentService && document.getElementById('p-service').classList.contains('on') ? SERVICES[currentService] : null;
-  var subject = !s || s.book ? 'Design booking' : 'Enquiry: ' + s.title;
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject);
+function bookDesign(){ openPage('book'); }
+function serviceAction(){
+  var s = SERVICES[currentService]; if(!s) return;
+  if(s.book) return bookDesign();
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Enquiry: ' + s.title);
+}
+
+// ─── booking form (no backend: the scope is sent by email or WhatsApp to the admin) ───
+var SIZES = ['XS','S','M','L','XL','2XL','3XL','4XL'];
+var OPTS = {
+  'b-type': ['Brand or logo','Uniform (work or school)','Funeral cover t-shirts','Church or group wear','Team or event t-shirts','Printed material (flyers, posters, cards)','Something else (tell us below)'],
+  'b-garment': ['T-shirt','Golf shirt','Hoodie','Jacket','Cap','Not clothing','Other (tell us below)'],
+  'b-neck': ['Round neck','V-neck','Collar','Not applicable'],
+  'b-colour': ['White','Black','Navy','Royal blue','Red','Grey','Green','Yellow','Other (tell us below)'],
+  'b-place': ['Front only','Back only','Front and back','Sleeve','Not sure yet'],
+  'b-art': ['I have a logo or artwork','I have an idea and need it designed','I need everything designed'],
+  'b-deliv': ['I’ll collect','Delivery'],
+  'b-call': ['Any time','Morning','Afternoon','Evening']
+};
+(function buildBooking(){
+  Object.keys(OPTS).forEach(function(id){
+    var sel = document.getElementById(id);
+    var first = (id === 'b-call') ? '' : '<option value="">Select…</option>';
+    sel.innerHTML = first + OPTS[id].map(function(o){ return '<option>' + o + '</option>'; }).join('');
+  });
+  document.getElementById('b-sizes').innerHTML = SIZES.map(function(z){
+    return '<div class="f"><label for="z-' + z + '">' + z + '</label><input id="z-' + z + '" type="number" min="0" placeholder="0" /></div>';
+  }).join('');
+})();
+function bookingText(){
+  function v(id){ return document.getElementById(id).value.trim(); }
+  var L = ['DESIGN BOOKING', '', 'Name: ' + v('b-name'), 'Phone: ' + v('b-phone')];
+  if(v('b-email')) L.push('Email: ' + v('b-email'));
+  if(v('b-call')) L.push('Best time to call: ' + v('b-call'));
+  L.push('', 'Planning: ' + v('b-type'));
+  [['Item','b-garment'],['Neck style','b-neck'],['Item colour','b-colour'],['Print placement','b-place'],['Design','b-art'],['Needed by','b-date'],['Collection or delivery','b-deliv']].forEach(function(f){
+    if(v(f[1])) L.push(f[0] + ': ' + v(f[1]));
+  });
+  var total = 0, parts = [];
+  SIZES.forEach(function(z){ var n = parseInt(document.getElementById('z-' + z).value, 10); if(n > 0){ total += n; parts.push(z + ' x' + n); } });
+  if(parts.length) L.push('Sizes: ' + parts.join(', ') + ' (total ' + total + ')');
+  if(v('b-notes')) L.push('', 'Notes: ' + v('b-notes'));
+  return L.join('\n');
+}
+function sendBooking(how){
+  var msg = document.getElementById('b-msg');
+  function show(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); msg.style.display = 'block'; }
+  if(!document.getElementById('b-name').value.trim() || !document.getElementById('b-phone').value.trim() || !document.getElementById('b-type').value){
+    return show('Please add your name, your phone number and what you’re planning, so we know who to call.', true);
+  }
+  var text = bookingText();
+  if(how === 'whatsapp') window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text), '_blank');
+  else location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Design booking: ' + document.getElementById('b-type').value + ' (' + document.getElementById('b-name').value.trim() + ')') + '&body=' + encodeURIComponent(text);
+  show('Your booking is ready. Send it from your ' + (how === 'whatsapp' ? 'WhatsApp' : 'email app') + ' and an admin will call you to confirm the scope.', false);
 }
 
 // ─── contact details ───
