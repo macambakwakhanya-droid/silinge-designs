@@ -77,6 +77,9 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .row svg{width:18px;height:18px;flex-shrink:0;stroke:var(--accent)}
 .row a{color:var(--bone);text-decoration:none}
 .row a:hover{color:var(--accent)}
+.socials{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.socials a{color:var(--bone);text-decoration:none;border-bottom:1px solid rgba(232,230,222,.3);padding-bottom:3px;cursor:pointer}
+.socials a:hover{color:var(--accent);border-color:var(--accent)}
 .btn{align-self:flex-start;padding:12px 24px;background:var(--accent);color:var(--ink);border:none;border-radius:3px;font:12px var(--label);letter-spacing:2px;text-transform:uppercase;cursor:pointer}
 .btn:hover{opacity:.88}
 
@@ -137,7 +140,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
   </div>
   <div class="bottombar">
     <span>© Silinge Designs</span>
-    <div class="bottombar-links"><a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">An LM company product</a><a onclick="openPage('privacy')">Privacy</a><a onclick="openPage('contact')">Book a design</a></div>
+    <div class="bottombar-links"><a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">@LM</a><a onclick="openPage('privacy')">Privacy</a><a onclick="openPage('contact')">Book a design</a></div>
   </div>
 </div>
 
@@ -214,8 +217,17 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
     </div>
     <button class="btn" onclick="bookDesign()">Book a design</button>
     <div class="section">
+      <div class="label">Follow us</div>
+      <div class="socials">
+        <a id="s-fb" target="_blank" rel="noopener">Facebook</a>
+        <a id="s-ig" target="_blank" rel="noopener">Instagram</a>
+        <a id="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="section">
       <div class="label">Contact Developer</div>
-      <div class="body">This site is an LM company product. For anything about the website itself, get in touch with LM.</div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><a id="d-phone" href="#"></a></div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><a id="d-email" href="#"></a></div>
       <div class="row">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
         <a href="https://lmofficial.vercel.app" target="_blank" rel="noopener">lmofficial.vercel.app</a>
@@ -253,6 +265,11 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 // ─── EDIT THESE ───
 var EMAIL = 'your-email@example.com';
 var PHONE = '+27 00 000 0000';
+var FACEBOOK  = 'https://facebook.com/yourpage';
+var INSTAGRAM = 'https://instagram.com/yourhandle';
+var WHATSAPP  = '27000000000';            // number with country code, no + or spaces
+var DEV_PHONE = '+27 00 000 0000';        // LM developer contact
+var DEV_EMAIL = 'dev@example.com';
 
 var SERVICES = {
   email: { title: 'Email', tag: 'Send and receive',
@@ -327,6 +344,12 @@ function bookDesign(){
   var p = document.getElementById('c-phone'), e = document.getElementById('c-email');
   p.textContent = PHONE; p.href = 'tel:' + PHONE.replace(/\s/g, '');
   e.textContent = EMAIL; e.href = 'mailto:' + EMAIL;
+  document.getElementById('s-fb').href = FACEBOOK;
+  document.getElementById('s-ig').href = INSTAGRAM;
+  document.getElementById('s-wa').href = 'https://wa.me/' + WHATSAPP;
+  var dp = document.getElementById('d-phone'), de = document.getElementById('d-email');
+  dp.textContent = DEV_PHONE; dp.href = 'tel:' + DEV_PHONE.replace(/\s/g, '');
+  de.textContent = DEV_EMAIL; de.href = 'mailto:' + DEV_EMAIL;
 })();
 
 // ─── restore page on refresh ───
