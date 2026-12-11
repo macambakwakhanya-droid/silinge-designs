@@ -140,6 +140,15 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 .bottombar{padding:22px;flex-direction:column;gap:10px;text-align:center}
 .bottombar-links{gap:16px;flex-wrap:wrap;justify-content:center}
 .burger{left:22px;top:26px}}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tabs .btn{padding:10px 18px}.tabs .btn.on{border-color:var(--accent);color:var(--accent)}
+.acard{border:1px solid rgba(232,230,222,.18);border-radius:4px;padding:16px;background:rgba(232,230,222,.04);margin-bottom:14px;font-size:14px;line-height:1.8}
+.acard b{color:var(--accent);font-weight:400;letter-spacing:1px}
+.acard select{background:var(--ink);color:var(--bone);border:1px solid rgba(232,230,222,.3);padding:6px;border-radius:3px;font:13px var(--label)}
+.acard .btns{margin-top:10px;gap:10px;align-items:center}
+.acard .btn{padding:8px 14px;font-size:11px}
+.gthumb{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:3px;margin-bottom:8px}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
 </style>
 </head>
 <body>
@@ -206,7 +215,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
     <div><div class="title">Gallery</div><div class="sub">A look at our design work</div></div>
     <div class="section">
       <div class="label">Recent work</div>
-      <div class="grid">
+      <div class="grid" id="g-grid">
         <div class="tile"><img src="hero.jpg" alt="Silinge Designs" /></div>
         <div class="tile"><div class="tile-empty">Add photo</div></div>
         <div class="tile"><div class="tile-empty">Add photo</div></div>
@@ -214,7 +223,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
         <div class="tile"><div class="tile-empty">Add photo</div></div>
         <div class="tile"><div class="tile-empty">Add photo</div></div>
       </div>
-      <div class="body" style="margin-top:26px">Drop your photos into the same folder as this page, then swap each “Add photo” tile for an <code>&lt;img src="your-photo.jpg"&gt;</code>.</div>
+      <div class="body" style="margin-top:26px"></div>
     </div>
   </div></div>
 </div>
@@ -278,7 +287,7 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
     <div><div class="title">Privacy Policy</div><div class="sub">Last updated 2026</div></div>
     <div class="section">
       <div class="label">What we collect</div>
-      <div class="body">This website doesn’t collect, store or sell your personal information. If you book a design or send us a message, it goes to us by email, and we use it only to reply to you.</div>
+      <div class="body">We never sell your personal information. If you book a design or leave a review, the details you type in (such as your name, phone number and order details) are stored securely so we can contact you and complete your order. Only Silinge Designs staff can see bookings.</div>
     </div>
     <div class="section">
       <div class="label">Your documents and details</div>
@@ -317,19 +326,24 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 <div class="page" id="p-admin">
   <div class="page-bg"><img src="hero.jpg" alt="" /></div><div class="page-scrim"></div>
   <div class="page-top"><button class="back" onclick="closePages()">← Back</button><div class="page-brand">SILINGE<span>.</span></div></div>
-  <div class="page-scroll"><div class="inner"><div class="gate">
-    <div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
-    <div>
-      <div class="title" style="font-size:clamp(22px,3.2vw,30px)">Admin sign-in</div>
-      <div class="body" style="margin-top:14px">For Silinge Designs staff only. This is where photos are added to the gallery and booking forms are checked.</div>
+  <div class="page-scroll"><div class="inner" style="max-width:860px">
+    <div class="gate" id="a-login">
+      <div class="gate-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <div><div class="title" style="font-size:clamp(22px,3.2vw,30px)">Admin sign-in</div>
+      <div class="body" style="margin-top:14px">For Silinge Designs staff only. Manage bookings, reviews and the gallery.</div></div>
+      <form onsubmit="adminLogin();return false" style="width:100%;max-width:380px">
+        <div class="f"><label for="a-user">Email</label><input id="a-user" type="email" autocomplete="username" /></div>
+        <div class="f"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="current-password" placeholder="••••••••" /></div>
+        <div class="msg" id="a-msg" style="display:none;margin-bottom:16px"></div>
+        <button class="btn" type="submit" style="width:100%">Log in</button>
+      </form>
     </div>
-    <form onsubmit="return false">
-      <div class="f"><label for="a-user">Email or username</label><input id="a-user" type="text" autocomplete="off" /></div>
-      <div class="f"><label for="a-pass">Password</label><input id="a-pass" type="password" autocomplete="off" placeholder="••••••••" /></div>
-      <button class="btn" type="submit" disabled style="width:100%">Log in</button>
-    </form>
-    <div class="sub">Sign-in isn’t switched on yet.</div>
-  </div></div></div>
+    <div id="a-dash" style="display:none;flex-direction:column;gap:26px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div class="title" style="margin:0">Admin</div><button class="btn alt" onclick="adminLogout()">Log out</button></div>
+      <div class="tabs"><button class="btn alt on" data-t="bookings" onclick="adminTab('bookings')">Bookings</button><button class="btn alt" data-t="reviews" onclick="adminTab('reviews')">Reviews</button><button class="btn alt" data-t="gallery" onclick="adminTab('gallery')">Gallery</button></div>
+      <div id="a-body"></div>
+    </div>
+  </div></div>
 </div>
 
 <!-- BOOK A DESIGN -->
@@ -381,12 +395,15 @@ body{background:var(--ink);color:var(--bone);font-family:var(--label);min-height
 
     <div class="msg" id="b-msg" style="display:none"></div>
     <div class="btns"><button class="btn" onclick="sendBooking()">Send booking</button></div>
-    <div class="body" style="font-size:13px;opacity:.8">Nothing is saved on this website. Your booking opens ready-made in your email app and goes to the admin inbox, and an admin will call you to confirm the scope before any work starts.</div>
+    <div class="body" style="font-size:13px;opacity:.8">Your booking goes straight to our admin team, who will call you to confirm the scope before any work starts.</div>
   </div></div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 // ─── EDIT THESE ───
+var SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';   // Supabase > Project Settings > API
+var SUPABASE_ANON_KEY = 'YOUR-ANON-PUBLIC-KEY';          // the "anon public" key (safe to publish)
 var EMAIL = 'your-email@example.com';
 var PHONE = '+27 00 000 0000';
 var FACEBOOK  = 'https://www.facebook.com/silingedesigns/';
@@ -412,6 +429,11 @@ var SERVICES = {
     body: 'Custom clothing, logos and complete brands, plus designed print such as flyers, posters and business cards. Book a design and tell us what you have in mind.' }
 };
 
+var sb = null;
+try{ if(window.supabase && /^https?:/.test(SUPABASE_URL) && SUPABASE_ANON_KEY.indexOf('YOUR')<0) sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); }catch(e){}
+function esc(x){ return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function say(id,t,err){ var m=document.getElementById(id); m.textContent=t; m.className='msg'+(err?' err':''); m.style.display='block'; }
+
 // ─── menu ───
 function toggleMenu(){
   var on = document.getElementById('menu').classList.toggle('on');
@@ -429,7 +451,9 @@ function showPage(id){
   document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('on'); });
   document.getElementById('p-' + id).classList.add('on');
   document.getElementById('burger').style.display = 'none';
-  if(id === 'reviews') startReviews(); else stopReviews();
+  if(id === 'reviews') loadReviews(); else stopReviews();
+  if(id === 'gallery') loadGallery();
+  if(id === 'admin') adminInit();
 }
 function openPage(id){ showPage(id); remember(id); }
 function closePages(){
@@ -503,15 +527,19 @@ function bookingText(){
   if(v('b-notes')) L.push('', 'Notes: ' + v('b-notes'));
   return L.join('\n');
 }
-function sendBooking(){
-  var msg = document.getElementById('b-msg');
-  function show(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); msg.style.display = 'block'; }
-  if(!document.getElementById('b-name').value.trim() || !document.getElementById('b-phone').value.trim() || !document.getElementById('b-type').value){
-    return show('Please add your name, your phone number and what you’re planning, so we know who to call.', true);
-  }
-  var text = bookingText();
-  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Design booking: ' + document.getElementById('b-type').value + ' (' + document.getElementById('b-name').value.trim() + ')') + '&body=' + encodeURIComponent(text);
-  show('Your booking is ready. Send it from your email app and an admin will call you to confirm the scope.', false);
+async function sendBooking(){
+  function v(id){ return document.getElementById(id).value.trim(); }
+  if(!v('b-name') || !v('b-phone') || !v('b-type')) return say('b-msg','Please add your name, your phone number and what you’re planning, so we know who to call.', true);
+  var sizes = {}, total = 0;
+  SIZES.forEach(function(z){ var n = parseInt(document.getElementById('z-' + z).value, 10); if(n > 0){ sizes[z] = n; total += n; } });
+  var row = { name:v('b-name'), phone:v('b-phone'), email:v('b-email')||null, call_time:v('b-call')||null, type:v('b-type'), garment:v('b-garment')||null, neck:v('b-neck')||null, colour:v('b-colour')||null, placement:v('b-place')||null, art:v('b-art')||null, sizes:sizes, total:total, needed_by:v('b-date')||null, delivery:v('b-deliv')||null, notes:v('b-notes')||null };
+  var btn = document.querySelector('#p-book .btn'); btn.disabled = true;
+  var ok = false;
+  if(sb){ try{ var r = await sb.from('bookings').insert(row); ok = !r.error; }catch(e){} }
+  btn.disabled = false;
+  if(ok){ say('b-msg','Thank you! Your booking has been received. An admin will call you to confirm the details before any work starts.', false); return; }
+  location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Design booking: ' + v('b-type') + ' (' + v('b-name') + ')') + '&body=' + encodeURIComponent(bookingText());
+  say('b-msg','We couldn’t send it online, so your booking is ready in your email app instead. Please send it from there.', false);
 }
 
 // ─── reviews ───
@@ -526,7 +554,9 @@ var rating = 0, revCards = [], revTimer = null, revCur = -1;
     (function(n){ b.onclick = function(){ setRating(n); }; })(n);
     st.appendChild(b);
   }
-  var list = document.getElementById('rev-list');
+})();
+function renderReviews(){
+  var list = document.getElementById('rev-list'); list.innerHTML = ''; revCards = [];
   if(!REVIEWS.length){ list.innerHTML = '<div class="body">No reviews yet. Be the first to tell us what you think.</div>'; return; }
   var sum = 0;
   REVIEWS.forEach(function(r){
@@ -539,7 +569,12 @@ var rating = 0, revCards = [], revTimer = null, revCur = -1;
     list.appendChild(d); revCards.push(d);
   });
   document.getElementById('rev-sub').textContent = (sum / REVIEWS.length).toFixed(1) + ' out of 5 · ' + REVIEWS.length + ' review' + (REVIEWS.length > 1 ? 's' : '');
-})();
+}
+renderReviews();
+async function loadReviews(){
+  if(sb){ try{ var r = await sb.from('reviews').select('name,rating,text').eq('approved', true).order('created_at',{ascending:false}); if(!r.error){ REVIEWS = r.data; renderReviews(); } }catch(e){} }
+  startReviews();
+}
 // Each review slides in from the left, rests in the centre for 3 seconds, then slides out to the right.
 var REV_HOLD = 3000, REV_MOVE = 1400;
 function startReviews(){
@@ -565,15 +600,102 @@ function setRating(n){
   rating = n;
   document.querySelectorAll('#r-stars button').forEach(function(b, i){ b.classList.toggle('on', i < n); });
 }
-function sendReview(){
-  var msg = document.getElementById('r-msg');
-  function show(t, err){ msg.textContent = t; msg.className = 'msg' + (err ? ' err' : ''); msg.style.display = 'block'; }
+async function sendReview(){
   var text = document.getElementById('r-text').value.trim(), name = document.getElementById('r-name').value.trim();
-  if(!rating || !text) return show('Please choose a star rating and write a few words.', true);
+  if(!rating || !text) return say('r-msg','Please choose a star rating and write a few words.', true);
+  var ok = false;
+  if(sb){ try{ var r = await sb.from('reviews').insert({ name:name||null, rating:rating, text:text }); ok = !r.error; }catch(e){} }
+  if(ok){ say('r-msg','Thank you! We’ll add your review to this page once we’ve read it.', false); document.getElementById('r-text').value=''; return; }
   var body = 'REVIEW\n\nRating: ' + rating + ' out of 5\nName: ' + (name || 'Anonymous') + '\n\n' + text;
   location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Review: ' + rating + ' stars') + '&body=' + encodeURIComponent(body);
-  show('Thank you. Your review is ready to send from your email app. We’ll add it to this page once we’ve read it.', false);
+  say('r-msg','Your review is ready to send from your email app.', false);
 }
+
+function gurl(path){ return sb.storage.from('gallery').getPublicUrl(path).data.publicUrl; }
+async function loadGallery(){
+  if(!sb) return;
+  try{
+    var r = await sb.from('gallery').select('path,caption').order('created_at',{ascending:false});
+    if(r.error || !r.data.length) return;
+    document.getElementById('g-grid').innerHTML = r.data.map(function(g){ return '<div class="tile"><img loading="lazy" src="' + esc(gurl(g.path)) + '" alt="' + esc(g.caption||'Silinge Designs work') + '" /></div>'; }).join('');
+  }catch(e){}
+}
+
+// ─── admin ───
+var aTab = 'bookings';
+function aShow(loggedIn){ document.getElementById('a-login').style.display = loggedIn ? 'none' : 'flex'; document.getElementById('a-dash').style.display = loggedIn ? 'flex' : 'none'; }
+async function isAdmin(){
+  var u = (await sb.auth.getUser()).data.user; if(!u) return false;
+  var r = await sb.from('admins').select('user_id').eq('user_id', u.id); return !r.error && r.data.length > 0;
+}
+async function adminInit(){
+  if(!sb){ aShow(false); return say('a-msg','The backend isn’t connected yet. Add the Supabase details in the EDIT THESE section.', true); }
+  var ok = false; try{ ok = (await sb.auth.getSession()).data.session && await isAdmin(); }catch(e){}
+  aShow(!!ok); if(ok) adminTab(aTab);
+}
+async function adminLogin(){
+  if(!sb) return say('a-msg','The backend isn’t connected yet.', true);
+  var r = await sb.auth.signInWithPassword({ email:document.getElementById('a-user').value.trim(), password:document.getElementById('a-pass').value });
+  if(r.error) return say('a-msg','Wrong email or password.', true);
+  if(!(await isAdmin())){ await sb.auth.signOut(); return say('a-msg','This account isn’t an admin.', true); }
+  document.getElementById('a-pass').value = ''; document.getElementById('a-msg').style.display = 'none'; aShow(true); adminTab(aTab);
+}
+async function adminLogout(){ await sb.auth.signOut(); aShow(false); }
+function adminTab(t){
+  aTab = t;
+  document.querySelectorAll('.tabs .btn').forEach(function(b){ b.classList.toggle('on', b.dataset.t === t); });
+  ({bookings:aBookings, reviews:aReviews, gallery:aGallery})[t]();
+}
+var STATUSES = ['new','contacted','confirmed','done','cancelled'];
+async function aBookings(){
+  var box = document.getElementById('a-body'); box.innerHTML = '<div class="body">Loading…</div>';
+  var r = await sb.from('bookings').select('*').order('created_at',{ascending:false});
+  if(r.error) return box.innerHTML = '<div class="msg err">' + esc(r.error.message) + '</div>';
+  if(!r.data.length) return box.innerHTML = '<div class="body">No bookings yet.</div>';
+  box.innerHTML = r.data.map(function(b){
+    var sz = Object.keys(b.sizes||{}).map(function(k){ return k + ' x' + b.sizes[k]; }).join(', ');
+    var tel = String(b.phone).replace(/[^\d+]/g,'');
+    return '<div class="acard"><b>' + esc(b.name) + '</b> · ' + esc(b.type) + '<br>' +
+      '<a href="tel:' + esc(tel) + '" style="color:var(--bone)">' + esc(b.phone) + '</a>' + (b.email ? ' · ' + esc(b.email) : '') + ' · call: ' + esc(b.call_time||'any') + '<br>' +
+      [b.garment,b.neck,b.colour,b.placement,b.art].filter(Boolean).map(esc).join(' · ') + '<br>' +
+      (sz ? 'Sizes: ' + esc(sz) + ' (total ' + b.total + ')<br>' : '') +
+      'Needed by: ' + esc(b.needed_by||'—') + ' · ' + esc(b.delivery||'—') + '<br>' +
+      (b.notes ? 'Notes: ' + esc(b.notes) + '<br>' : '') +
+      '<span class="sub">' + new Date(b.created_at).toLocaleString() + '</span>' +
+      '<div class="btns"><select onchange="setStatus(\'' + b.id + '\',this.value)">' + STATUSES.map(function(x){ return '<option' + (x===b.status?' selected':'') + '>' + x + '</option>'; }).join('') + '</select>' +
+      '<button class="btn alt" onclick="delRow(\'bookings\',\'' + b.id + '\')">Delete</button></div></div>';
+  }).join('');
+}
+async function setStatus(id,v){ await sb.from('bookings').update({status:v}).eq('id',id); }
+async function delRow(tbl,id){ if(!confirm('Delete this permanently?')) return; await sb.from(tbl).delete().eq('id',id); adminTab(aTab); }
+async function aReviews(){
+  var box = document.getElementById('a-body'); box.innerHTML = '<div class="body">Loading…</div>';
+  var r = await sb.from('reviews').select('*').order('created_at',{ascending:false});
+  if(r.error) return box.innerHTML = '<div class="msg err">' + esc(r.error.message) + '</div>';
+  if(!r.data.length) return box.innerHTML = '<div class="body">No reviews yet.</div>';
+  box.innerHTML = r.data.map(function(x){
+    return '<div class="acard"><b>' + '★'.repeat(x.rating) + '☆'.repeat(5-x.rating) + '</b> · ' + esc(x.name||'Anonymous') + ' · ' + (x.approved ? 'Published' : 'Waiting for approval') + '<br>' + esc(x.text) +
+      '<div class="btns"><button class="btn alt" onclick="approve(\'' + x.id + '\',' + !x.approved + ')">' + (x.approved ? 'Unpublish' : 'Approve') + '</button><button class="btn alt" onclick="delRow(\'reviews\',\'' + x.id + '\')">Delete</button></div></div>';
+  }).join('');
+}
+async function approve(id,v){ await sb.from('reviews').update({approved:v}).eq('id',id); aReviews(); }
+async function aGallery(){
+  var box = document.getElementById('a-body');
+  var r = await sb.from('gallery').select('*').order('created_at',{ascending:false});
+  box.innerHTML = '<div class="f"><label>Add photos</label><input id="g-file" type="file" accept="image/*" multiple /></div><div class="btns" style="margin-bottom:20px"><button class="btn" onclick="uploadPhotos()">Upload</button></div><div class="msg" id="g-msg" style="display:none;margin-bottom:16px"></div>' +
+    '<div class="agrid">' + (r.data||[]).map(function(g){ return '<div><img class="gthumb" src="' + esc(gurl(g.path)) + '" alt=""><button class="btn alt" style="padding:6px 12px;font-size:11px" onclick="delPhoto(\'' + g.id + '\',\'' + esc(g.path) + '\')">Delete</button></div>'; }).join('') + '</div>';
+}
+async function uploadPhotos(){
+  var files = document.getElementById('g-file').files; if(!files.length) return say('g-msg','Choose at least one photo.', true);
+  for(var i = 0; i < files.length; i++){
+    var f = files[i], path = Date.now() + '-' + i + '-' + f.name.replace(/[^\w.-]/g,'_');
+    var u = await sb.storage.from('gallery').upload(path, f);
+    if(u.error) return say('g-msg', u.error.message, true);
+    var d = await sb.from('gallery').insert({ path:path }); if(d.error) return say('g-msg', d.error.message, true);
+  }
+  aGallery();
+}
+async function delPhoto(id,path){ if(!confirm('Delete this photo?')) return; await sb.storage.from('gallery').remove([path]); await sb.from('gallery').delete().eq('id',id); aGallery(); }
 
 // ─── contact details ───
 (function(){
